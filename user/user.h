@@ -22,6 +22,14 @@ int getpid(void);
 char* sbrk(int);
 int sleep(int);
 int uptime(void);
+int kbdint(void);
+int countsyscall(void);
+int getppid(void);
+int rando (void);
+int shutdown (void);
+int getptable (void);
+int datetime(struct datetime*);
+// Structure to hold process information for user space
 
 // ulib.c
 int stat(const char*, struct stat*);

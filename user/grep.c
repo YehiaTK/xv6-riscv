@@ -40,10 +40,11 @@ main(int argc, char *argv[])
   int fd, i;
   char *pattern;
 
-  if(argc <= 1){
-    fprintf(2, "usage: grep pattern [file ...]\n");
-    exit(1);
-  }
+  if (argc != 3 || strcmp(argv[1], "?") == 0) {
+        fprintf(2, "usage: grep pattern [file name]\n");
+        exit(1);
+    }
+
   pattern = argv[1];
 
   if(argc <= 2){
@@ -104,4 +105,3 @@ int matchstar(int c, char *re, char *text)
   }while(*text!='\0' && (*text++==c || c=='.'));
   return 0;
 }
-

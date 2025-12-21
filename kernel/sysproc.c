@@ -22,6 +22,18 @@ sys_getpid(void)
 }
 
 uint64
+sys_getpstate(void)
+{
+  return (uint64)myproc()->state;
+}
+
+uint64
+sys_getpsize(void)
+{
+  return myproc()->sz;
+}
+
+uint64
 sys_fork(void)
 {
   return fork();

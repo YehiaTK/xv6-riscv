@@ -24,6 +24,12 @@ cat(int fd)
 int
 main(int argc, char *argv[])
 {
+
+  if (argc != 2 || strcmp(argv[1], "?") == 0) {
+        fprintf(2, "Usage: cp <file name>\n");
+        exit(1);
+    }
+
   int fd, i;
 
   if(argc <= 1){

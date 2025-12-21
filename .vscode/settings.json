@@ -11,5 +11,14 @@
     "editor.trimAutoWhitespace": true,
     "files.trimTrailingWhitespace": true,
     "files.trimFinalNewlines": true,
-    "files.insertFinalNewline": true
+    "files.insertFinalNewline": true,
+    "files.associations": {
+        "user.h": "c",
+        "stat.h": "c",
+        "memlayout.h": "c",
+        "spinlock.h": "c",
+        "defs.h": "c",
+        "upinfo.h": "c",
+        "fs.h": "c"
+    }
 }

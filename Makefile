@@ -20,6 +20,7 @@ OBJS = \
   $K/sysproc.o \
   $K/bio.o \
   $K/fs.o \
+  $K/sysutil.o \
   $K/log.o \
   $K/sleeplock.o \
   $K/file.o \
@@ -55,7 +56,7 @@ AS = $(TOOLPREFIX)gas
 LD = $(TOOLPREFIX)ld
 OBJCOPY = $(TOOLPREFIX)objcopy
 OBJDUMP = $(TOOLPREFIX)objdump
-
+#Testing changes for git
 CFLAGS = -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2
 CFLAGS += -MD
 CFLAGS += -mcmodel=medany
@@ -69,7 +70,7 @@ CFLAGS += -fno-builtin-memcpy -Wno-main
 CFLAGS += -fno-builtin-printf -fno-builtin-fprintf -fno-builtin-vprintf
 CFLAGS += -I.
 CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null 2>&1 && echo -fno-stack-protector)
-
+CFLAGS += -DBOOT_EPOCH=$(shell date +%s)
 # Disable PIE when possible (for Ubuntu 16.10 toolchain)
 ifneq ($(shell $(CC) -dumpspecs 2>/dev/null | grep -e '[^f]no-pie'),)
 CFLAGS += -fno-pie -no-pie
@@ -139,6 +140,23 @@ UPROGS=\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
+	$U/_add\
+	$U/_sleep\
+	$U/_kbdint\
+	$U/_touch\
+	$U/_fact\
+	$U/_find\
+	$U/_cp\
+	$U/_mv\
+	$U/_diff\
+	$U/_tail\
+	$U/_countsyscall\
+	$U/_getppid\
+	$U/_uptime\
+	$U/_rando\
+	$U/_shutdown\
+	$U/_getptable\
+	$U/_datetime\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
